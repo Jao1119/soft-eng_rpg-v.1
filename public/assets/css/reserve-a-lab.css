@@ -1,0 +1,97 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("../../assets/fonts/Montserrat-VariableFont_wght.ttf");
+}
+body {
+  font-family: "Montserrat", sans-serif;
+  background: #f8fafc;
+  
+}
+
+main{
+  padding: 60px 100px;
+}
+
+h1{
+  color: #073066;
+}
+
+.bid-card img {
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.bid-card {
+  background: #fff;
+  border-radius: 35px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+.bid-card:hover {
+  transform: translateY(-3px);
+}
+
+.bid-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  margin-bottom: 0;
+}
+
+.bid-card .bottom {
+  padding: 12px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.bid-card h6 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #073066;
+  margin-bottom: 5px;
+  margin-top: 0;
+}
+
+.bid-card .description {
+  font-size: 0.8rem;
+  color: #444;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.reserve-btn {
+  display: inline-block;
+  width: 30%;
+  align-self: center;
+  height: 50;
+  padding: 12px 0;
+  background: #073066;
+  border-radius: 20px;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.reserve-btn:hover {
+  background: #19c4d8;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 75px;
+}
+
+.card-grid:not(:last-of-type) {
+  margin-bottom: 25px;
+}

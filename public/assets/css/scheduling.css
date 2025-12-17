@@ -1,0 +1,326 @@
+.calendar-grid-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  padding: 0.25rem 0.5rem;
+  color: #23314f;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.calendar-grid-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.6rem;
+  padding: 0.6rem 0.5rem;
+}
+
+.date-cell {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+  color: #23314f;
+  background: #fff;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+  border: 0;
+}
+
+.date-cell.inactive {
+  background: transparent;
+  color: #c3c7d3;
+  cursor: default;
+  box-shadow: none;
+}
+
+.date-cell.disabled-sunday {
+  background-color: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.date-cell.selected {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: #fff;
+  border: 3px solid #4CAF50;
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+  transform: scale(1.05);
+}
+
+.date-cell.selected.has-slots {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  box-shadow: 0 8px 25px rgba(255, 193, 7, 0.5);
+  color: #0b2546;
+}
+
+.date-cell.reserved-day {
+  background: #ffdddd;
+  border: 1px solid #ff5555;
+}
+
+.date-cell.full {
+  background: #b74b4b;
+  color: #fff;
+  border: 3px solid #8b1a22;
+  cursor: not-allowed;
+}
+
+/* Hover effects */
+.date-cell:not(.inactive):not(.disabled-sunday):not(.selected):not(.full):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  background: rgba(76, 175, 80, 0.07);
+  border-color: rgba(76, 175, 80, 0.4);
+}
+
+.date-cell.full:hover {
+  transform: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+}
+
+/* Legend styles */
+.legend-box {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.legend-swatch {
+  width: 28px;
+  height: 18px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.legend-swatch.available {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.legend-swatch.unavailable {
+  background: #e9ecef;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.legend-swatch.selected-date {
+  background-color: #ffe100;
+}
+
+.legend-swatch.currently-selected {
+  background-color: #4de052;
+}
+
+.legend-swatch.reserved {
+  background: #ffdddd;
+  border: 1px solid #ff5555;
+}
+
+.legend-swatch.full {
+  background: #b74b4b;
+  border: 1px solid #8b1a22;
+}
+
+/* Compact Time Slots Grid */
+.compact-time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.compact-time-slot {
+  background: white;
+  border: 1.5px solid rgba(35, 49, 79, 0.12);
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.compact-time-slot:hover:not(.slot-disabled) {
+  border-color: rgba(76, 175, 80, 0.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.compact-time-slot.slot-disabled {
+  background: #f8f9fa;
+  border-color: #e9ecef;
+  color: #9e9e9e;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.compact-time-slot.selected-green {
+  background: #4CAF50;
+  border-color: #4CAF50;
+  color: white;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.compact-time-slot.selected-yellow {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #0b2546;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
+}
+
+.compact-time-slot-time {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #23314f;
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.compact-time-slot-availability {
+  font-size: 0.75rem;
+  color: #6c757d;
+  line-height: 1.2;
+}
+
+.compact-time-slot.selected-green .compact-time-slot-time,
+.compact-time-slot.selected-green .compact-time-slot-availability {
+  color: white;
+}
+
+.compact-time-slot.slot-disabled .compact-time-slot-time,
+.compact-time-slot.slot-disabled .compact-time-slot-availability {
+  color: #9e9e9e;
+}
+
+.compact-time-slot-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  color: #4CAF50;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.slot-full-badge {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background: #dc3545;
+  color: white;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+/* Capacity dots for Room 1 */
+.capacity-dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.25rem;
+}
+
+.capacity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: #e9ecef;
+  flex: 1;
+}
+
+.capacity-dot.filled {
+  background: #28a745;
+}
+
+/* Selection indicator - continuous line */
+.selection-indicator {
+  width: 100%;
+  height: 3px;
+  border-radius: 0;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #4CAF50;
+  display: none;
+}
+
+.compact-time-slot.selected-green .selection-indicator {
+  display: block;
+}
+
+.compact-time-slot.selected-yellow .selection-indicator {
+  background: var(--yellow);
+  display: block;
+}
+
+/* Container adjustments */
+.card.shadow-sm.rounded-3.p-4.h-100.d-flex.flex-column {
+  padding: 1rem;
+}
+
+#time-slots-area {
+  margin-top: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+  .compact-time-slots-grid {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  
+  .compact-time-slot {
+    min-height: 65px;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .compact-time-slot-time {
+    font-size: 0.9rem;
+  }
+  
+  .calendar-grid-dates {
+    gap: 0.4rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .compact-time-slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .compact-time-slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+  
+  #time-slots-area {
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+  
+  /* Custom scrollbar */
+  #time-slots-area::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  #time-slots-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+  }
+  
+  #time-slots-area::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Profile | Lab Hive</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="../../public/assets/css/bootstrap.min.css" rel="stylesheet"> 
+  <link href="../../public/assets/bootstrap-icons-1.13.1/bootstrap-icons.min.css" rel="stylesheet"> 
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../public/assets/css/navbar-user.css">
+  <link rel="stylesheet" href="../../public/assets/css/profile.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Profile Section -->
+  <div class="container my-5">
+    <div class="profile-container mx-auto shadow">
+      <div class="text-center mb-4">
+        <img id="profilePic" src="../../public/assets/img/default-dp.jpg" alt="Profile Picture" class="profile-pic mb-3">
+        <h4 id="profileName"></h4>
+        <p id="profileEmail" class="text-muted"></p>
+      </div>
+
+      <form id="profileForm">
+        <div class="mb-3">
+          <label class="form-label">Program</label>
+          <input type="text" id="program" class="form-control profile-input" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Year Level</label>
+          <input type="text" id="yearLevel" class="form-control profile-input" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Birth Date</label>
+          <input type="text" id="birthDate" class="form-control profile-input" disabled>
+        </div>
+
+        <!-- <div class="d-grid gap-2">
+          <button type="button" id="editBtn" class="btn btn-dark">Edit Details</button>
+          <div id="editActions" class="d-none">
+            <button type="button" id="updateBtn" class="btn btn-warning">Update Information</button>
+            <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </div> -->
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JS -->
+  <script src="../../public/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="../../public/assets/js/navbar-footer-user.js"></script>
+  <script src="../../public/assets/js/profile.js"></script>
+</body>
+</html>

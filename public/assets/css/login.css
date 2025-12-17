@@ -1,0 +1,131 @@
+.left-side {
+  background-color: #ffe262;
+  height: 800px;
+}
+
+.right-side {
+  background-color: #073066;
+  height: 800px;
+}
+
+.bg-yellow {
+  background-color: #ffe262;
+  height: 500px;
+}
+
+.bg-blue {
+  background-color: #073066;
+  height: 500px;
+}
+
+input.form-control {
+  border-radius: 10px;
+}
+
+button.btn {
+  border-radius: 10px;
+}
+
+.logo-top {
+  position: absolute;
+  left: 20px;
+  width: 150px;
+  height: auto;
+}
+
+.desc {
+  font-size: 17px !important;
+}
+
+.form {
+  margin-top: 50px !important;
+}
+
+.login-text{
+  color: #073066;
+  
+}
+
+.login-text:hover{
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.sign-up {
+  margin-top: 15px;
+}
+
+.login-button {
+  margin-top: 15px;
+}
+
+.bg-yellow {
+  display: block;
+}
+
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bg-blue {
+    display: none;
+  }
+
+  .bg-yellow {
+    width: 100%;
+  }
+
+  .left-side {
+    display: none;
+  }
+
+  .right-side {
+    width: 100%;
+  }
+
+  .logo-top {
+    display: block;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 100px;
+  }
+
+  .bg-blue .sign-up {
+    text-align: center;
+  }
+
+  form {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: block;
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+  }
+}
+
+.right-side form {
+  width: 100%;
+  max-width: 400px;
+}
+
+.right-side .form-control,
+.right-side select {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}

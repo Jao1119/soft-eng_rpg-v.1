@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback</title>
+  <link rel="stylesheet" href="../../public/assets/css/feedback-form.css">
+</head>
+<body>
+  <main class="container">
+    <div id="navbar-placeholder"></div>
+    <!-- Header -->
+    <div class="header-text">
+      <h2>Feedback</h2>
+      <p class="subtitle">Help us improve our service by sharing your experiences and thoughts. Your opinion matters to us.</p>
+    </div>
+
+    <!-- Feedback Card -->
+    <section class="feedback-card">
+      <form id="feedbackForm">
+        <label for="feedback-text" class="label">Share your experience:</label>
+        <textarea id="feedback-text" name="feedback" placeholder="Share your experience..."></textarea>
+
+        <div class="rating-section">
+          <label class="label">Rating:</label>
+          <div class="stars" id="starContainer">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="cancel-btn">Cancel</button>
+          <button type="submit" class="submit-btn">Submit Feedback</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../../public/assets/js/feedback-form.js"></script>
+  <script src="/public/assets/js/navbar-footer-user.js"></script>
+</body>
+</html>

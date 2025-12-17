@@ -1,0 +1,5 @@
+[20-Nov-2025 07:10:07 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Invalid JSON text: "not a JSON text, may need CAST" at position 0 in value for column 'reservation.participants'. in C:\wamp64\www\soft-eng_rpg-v.1\app\api\process-reservation.php:45
+Stack trace:
+#0 C:\wamp64\www\soft-eng_rpg-v.1\app\api\process-reservation.php(45): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\wamp64\www\soft-eng_rpg\app\api\process-reservation.php on line 45

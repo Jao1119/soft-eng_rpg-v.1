@@ -1,0 +1,33 @@
+.page-header {
+  padding: 16px;
+}
+
+.requester-details {
+  padding-left: 20%;
+  padding-right: 20%;
+}
+
+.view-cust-details-buttons button {
+  margin: 16px;
+}
+
+.custom-nav {
+  border-bottom: 1px solid #ddd;
+}
+
+.custom-nav .nav-link {
+  color: #6c757d;
+  border: none;
+  font-weight: 500;
+  padding: 8px 16px;
+}
+
+.custom-nav .nav-link:hover {
+  color: #000;
+}
+
+.custom-nav .nav-link.active {
+  color: #000 !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid #000 !important;
+}

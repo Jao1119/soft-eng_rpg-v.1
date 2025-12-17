@@ -1,0 +1,145 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("../../assets/fonts/Montserrat-VariableFont_wght.ttf");
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: #f8fafc;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.header-text {
+  width: 100%;
+  text-align: left;
+  transform: translateX(-400px);
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+}
+
+h2,
+.subtitle {
+  text-align: left;
+  margin-left: 20px;
+}
+
+h2 {
+  color: #073066;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #5b5b5b;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+/* Grid layout for terms section (like the card grid) */
+.terms-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 55px;
+}
+
+body,
+.container,
+.terms-grid,
+.terms-card {
+  margin: 0;
+  padding: 0;
+}
+
+/* Terms Card Styling (matches bid-card design) */
+.terms-card {
+  background: #fff;
+  border-radius: 35px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+.terms-card:hover {
+  transform: translateY(-3px);
+}
+
+.terms-card .top {
+  padding: 20px 25px 0;
+}
+
+.terms-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #073066;
+  margin-bottom: 5px;
+}
+
+.lab-info {
+  font-size: 0.85rem;
+  color: #5b5b5b;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.terms-card .bottom {
+  padding: 12px 25px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.description {
+  font-size: 0.85rem;
+  color: #444;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+ol {
+  padding-left: 20px;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+ol li {
+  margin-bottom: 10px;
+}
+
+ol li ul {
+  padding-left: 20px;
+}
+
+ol li ul li {
+  margin-bottom: 8px;
+}
+
+/* Button (matches Reserve button) */
+.reserve-btn {
+  display: inline-block;
+  width: 30%;
+  align-self: center;
+  padding: 12px 0;
+  background: #073066;
+  border-radius: 20px;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background 0.3s ease;
+  margin-top: 20px;
+}
+
+.reserve-btn:hover {
+  background: #19c4d8;
+}

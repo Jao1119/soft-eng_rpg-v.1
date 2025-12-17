@@ -1,0 +1,70 @@
+/* 
+Still fixing this part medyo di ko naintindihan yung usage based sa documentation 
+if what will be best approach to use the library
+@import "../../assets/node_modules/bootstrap-icons/font/bootstrap-icons.css";  
+*/
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-VariableFont_wght.ttf");
+}
+
+:root {
+  --primary-webapp-color: #073066;
+  --yellow: #ffe100;
+  --green: #4de052;
+  --red: #ee0606;
+  --blue: #488ce6;
+  --gray: #d9d9d9;
+
+  --header1-font-size: 48px;
+  --header2-font-size: 32px;
+  --header3-font-size: 24px;
+  --text-font-size: 16px;
+
+  --header-font-weight: 700;
+  --strong-font-weight: 600;
+  --medium-font-weight: 500;
+
+  --graph-primary-color: #ffe100;
+  --graph-secondary-color: #3b5a85;
+  --graph-tertiary-color: #41689d;
+  --graph-quaternary-color: #4979b9;
+}
+
+body,
+html {
+  font-family: "Montserrat";
+}
+
+.logo-name {
+  font-weight: var(--header-font-weight);
+}
+
+.school-name {
+  font-weight: var(--header-font-weight);
+  color: var(--primary-webapp-color);
+}
+
+.active {
+  font-weight: var(--strong-font-weight);
+}
+
+.strong-font-weight {
+  font-weight: var(--strong-font-weight);
+}
+
+div#yellow-container {
+  padding-top: 8px;
+  background-color: var(--yellow);
+}
+
+footer {
+  padding: 50px 100px;
+  background-image: url("../img/poly\ 1.svg");
+  color: ;
+}
+
+footer .d-flex .text-center {
+  color: var(--primary-webapp-color);
+}

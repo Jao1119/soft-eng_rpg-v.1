@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedules - Lab Hive</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="../../public/assets/css/styles.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/assets/css/schedules-supervisor.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main class="main-container">
+    <!-- Lab selector mapped to room_id -->
+    <nav class="lab-nav" id="lab-nav">
+      <a href="#" class="active" data-room-id="1">Open Lab/BYOD</a>
+      <a href="#" data-room-id="4">Sound Lab</a>
+      <a href="#" data-room-id="2">Fusion Lab</a>
+      <a href="#" data-room-id="3">Photo Lab</a>
+    </nav>
+
+<section class="calendar-and-details">
+  <!-- Calendar (left) -->
+  <div class="calendar-card">
+    <div class="calendar-header">
+      <button id="prev-month" class="month-nav-btn" aria-label="Previous month">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <h2 id="calendar-title" class="calendar-title">Month YYYY</h2>
+      <button id="next-month" class="month-nav-btn" aria-label="Next month">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="calendar-grid-weekdays mb-2">
+      <div>Sun</div><div>Mon</div><div>Tue</div>
+      <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+
+    <div id="calendar-dates" class="calendar-grid-dates"></div>
+
+    <!-- Legend STAYS HERE - inside calendar-card -->
+    <div class="legend-box mt-3">
+      <h6 class="mb-2">Legend</h6>
+      <div class="legend-row">
+        <span class="legend-swatch available me-2"></span>
+        <span>Available Date</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-swatch pending me-2" style="background-color: #ffc107; border: 2px solid #e0a800;"></span>
+        <span>Pending Approval Only</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-swatch reserved me-2"></span>
+        <span>Has Approved Reservations</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-swatch full me-2" style="background-color: #dc3545; color: white; border: 2px solid #b02a37;"></span>
+        <span>Fully Booked Date</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-swatch selected me-2"></span>
+        <span>Selected Date</span>
+      </div>
+    </div>
+
+    <!-- Time Slots - STAYS HERE -->
+    <div class="slots-card mt-3">
+      <div class="slots-header">
+        <h6 class="mb-1">Time Slots for Selected Date</h6>
+        <small id="slots-date-label" class="text-muted">Select a date to view slots.</small>
+      </div>
+      <div class="slots-row" id="supervisor-slots-row">
+        <!-- Filled by JS -->
+      </div>
+<div class="slots-legend small text-muted mt-2">
+  <span class="slot-pill available-pill"></span> Available
+  <span class="slot-pill partial-pill ms-2"></span> Partially Filled (still has PCs)
+</div>
+<div id="slot-info" class="small text-muted mt-2">
+  Click a time slot to see remaining PCs.
+</div>
+
+    </div>
+  </div>
+
+  <!-- Students (RIGHT SIDE) - MOVED OUTSIDE calendar-card -->
+  <section class="students-details">
+    <div class="section-header">
+      <h2 id="students-title">Students</h2>
+      <p id="students-subtitle" class="text-muted small">
+        Select a date to view students and their reservations.
+      </p>
+    </div>
+    <div class="students-container" id="students-container">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+</section>
+
+
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="../../public/assets/js/schedules-supervisor.js"></script>
+  <script src="../../public/assets/js/supervisor-navbar-footer.js"></script>
+</body>
+</html>

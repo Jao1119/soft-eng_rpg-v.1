@@ -1,0 +1,30 @@
+.navbar-poly-bg {
+  background-image: url("../img/poly\ 2.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.footer-poly-bg {
+  background-image: url("../img/poly\ 2.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.footer-logo {
+  height: 75px;
+  margin-left: 30px;
+}
+
+.footer-main {
+  font-size: 20px;
+  color: #073066;
+}

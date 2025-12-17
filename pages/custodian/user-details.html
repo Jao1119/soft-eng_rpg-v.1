@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details - Lab Hive</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="../../public/assets/css/styles.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../public/assets/css/user-details-custodian.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="main-container">
+
+        <div class="user-profile-grid">
+            
+            <section class="user-info-card">
+                <div class="user-id" id="user-id-main">...</div>
+                <div class="user-name-main" id="user-name-main">Loading...</div>
+                <div class="user-role-main" id="user-role-main">...</div>
+                <div class="user-details-main" id="user-details-main">...</div>
+            </section>
+
+            <section class="user-data-stack">
+                <div class="details-card">
+                    <h3>Email</h3>
+                    <p id="user-email">...</p>
+                </div>
+                <div class="details-card">
+                    <h3>Last Reservation</h3>
+                    <p id="user-last-reservation">...</p>
+                </div>
+                <div class="details-card">
+                    <h3>Reservation Status</h3>
+                    <p id="user-status-approved">Approved: ...</p>
+                    <p id="user-status-declined">Declined: ...</p>
+                    <p id="user-status-pending">Pending: ...</p>
+                </div>
+            </section>
+
+            <section class="user-stats-card">
+                <h2>Statistics</h2>
+                <nav class="stats-nav">
+                    <a href="#" class="active">Academic Year</a>
+                    <a href="#">Yearly</a>
+                    <a href="#">Monthly</a>
+                </nav>
+                <div class="stats-filters">
+                    <select id="month-select" style="display: none;">
+                        <option value="january">January</option>
+                        <option value="february">February</option>
+                        <option value="march">March</option>
+                        <option value="april">April</option>
+                        <option value="may">May</option>
+                        <option value="june">June</option>
+                        <option value="july">July</option>
+                        <option value="august">August</option>
+                        <option value="september">September</option>
+                        <option value="october">October</option>
+                        <option value="november">November</option>
+                        <option value="december">December</option>
+                    </select>
+                </div>
+                
+                <div class="chart-wrapper">
+                    <canvas id="user-stats-chart"></canvas>
+                </div>
+                
+                <div class="chart-legend" id="chart-legend">
+                    </div>
+                
+                <div class="chart-total" id="chart-total">
+                    Total: ...
+                </div>
+            </section>
+
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn" id="back-button">Back</button>
+        </div>
+
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../../public/assets/js/user-details-custodian.js"></script>
+    <script src="../../public/assets/js/custodian-navbar-footer.js"></script>
+</body>
+</html>

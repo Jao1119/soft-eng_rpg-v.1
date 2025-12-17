@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratory Room Reservation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/assets/css/reserve-a-lab.css">
+  <link rel="stylesheet" href="/soft-eng_rpg-v.1/public/assets/css/styles.css">
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <main>
+   <div class="header-text">
+    <h1 class="text-center">Laboratory Room Reservation</h2>
+    <p class="subtitle text-center">Choose your favorite lab space and secure your reservation quickly and conveniently.</p>
+  </div>
+
+
+    <!-- First row -->
+    <section class="card-grid">
+      <div class="bid-card">
+        <div class="top">
+          <img src="../../public/assets/img/lab1.png" alt="BYOD">
+        </div>
+        <div class="bottom">
+          <h6>Open Lab/BYOD</h6>
+          <p class="description">Flexible workplace for bring-your-own-device sessions</p>
+          <a class="reserve-btn" onclick="scheduleLab(1)">View Availability</a>
+        </div>
+      </div>
+
+      <div class="bid-card">
+        <div class="top">
+          <img src="../../public/assets/img/lab1.png" alt="Photo Lab">
+        </div>
+        <div class="bottom">
+          <h6>Photo Lab</h6>
+          <p class="description">Flexible workplace for bring-your-own-device sessions</p>
+          <a class="reserve-btn" onclick="scheduleLab(3)">View Availability</a>
+        </div>
+      </div>
+
+    <!-- Second row -->
+      <div class="bid-card">
+        <div class="top">
+          <img src="../../public/assets/img/lab1.png" alt="Fusion Lab">
+        </div>
+        <div class="bottom">
+          <h6>Fusion Lab</h6>
+          <p class="description">Flexible workplace for bring-your-own-device sessions</p>
+          <a class="reserve-btn" onclick="scheduleLab(2)">View Availability</a>
+        </div>
+      </div>
+
+      <div class="bid-card">
+        <div class="top">
+          <img src="../../public/assets/img/lab1.png" alt="Sound Lab">
+        </div>
+        <div class="bottom">
+          <h6>Sound Lab</h6>
+          <p class="description">Flexible workplace for bring-your-own-device sessions</p>
+          <a class="reserve-btn" onclick="scheduleLab(4)">View Availability</a>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  
+
+  <script src="/../soft-eng_rpg-v.1/public/assets/js/reserve-a-lab.js"></script>
+  <script src="/soft-eng_rpg-v.1/public/assets/js/navbar-footer-user.js"></script>
+
+</body>
+</html>

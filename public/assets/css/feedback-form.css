@@ -1,0 +1,143 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("../../assets/fonts/Montserrat-VariableFont_wght.ttf");
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: #f8fafc;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+}
+
+/* Header */
+.header-text {
+  width: 100%;
+  text-align: left;
+  transform: translateX(-400px); 
+}
+
+h2,
+.subtitle {
+  text-align: left;
+  margin-left: 20px; 
+}
+
+h2 {
+  color: #073066;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #5b5b5b;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+/* Feedback Card */
+.feedback-card {
+  background: #fff;
+  border-radius: 35px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #073066;
+  margin-bottom: 10px;
+}
+
+/* Larger Textbox */
+textarea {
+  width: 100%;
+  min-height: 220px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 14px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  resize: vertical;
+  color: #444;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+textarea:focus {
+  border-color: #19C4D8;
+}
+
+/* Rating Section */
+.rating-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.stars {
+  display: flex;
+  gap: 8px;
+}
+
+.star {
+  font-size: 2rem;
+  color: #cfcfcf;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.star.active,
+.star:hover {
+  color: #19C4D8;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.cancel-btn,
+.submit-btn {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cancel-btn {
+  background: #b0b0b0;
+  color: #fff;
+}
+
+.cancel-btn:hover {
+  background: #8a8a8a;
+}
+
+.submit-btn {
+  background: #073066;
+  color: #fff;
+}
+
+.submit-btn:hover {
+  background: #19C4D8;
+}

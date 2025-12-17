@@ -1,0 +1,251 @@
+/* --- Global Styles & Variables --- */
+:root {
+  --color-primary: #0d2a4f; /* Dark Blue */
+  --color-primary-dark: #1e3a8a; /* Decline Button Blue */
+  --color-secondary: #5a6a85; /* Medium Gray/Blue */
+  --color-accent: #fce68a; /* Yellow */
+  --color-background: #fffbfb; /* Light Pinkish */
+  --color-white: #ffffff;
+  --color-border: #e0e0e0;
+  --font-primary: "Poppins", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* --- Header (Copied from homepage) --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo-container {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.university {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+  border-left: 2px solid var(--color-border);
+  padding-left: 0.75rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--color-secondary);
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--color-primary);
+}
+
+.nav-links a.active {
+  color: var(--color-primary);
+  font-weight: 600;
+  border-bottom-color: var(--color-primary);
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--color-secondary);
+}
+
+/* --- Main Content --- */
+.main-container {
+  padding: 2rem 5rem; /* More horizontal padding to center content */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-title {
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+/* --- Details Grid --- */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.details-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Main card (Open Lab/BYOD) */
+.card-main {
+  grid-row: span 2; /* Make this card span 2 grid rows */
+}
+
+.card-main .lab-name {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.card-main .reservation-id {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0.5rem 0;
+  line-height: 1.2;
+}
+
+.card-main .participants-title {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin: 1rem 0 0.5rem;
+  cursor: pointer; /* Looks like a link */
+}
+
+.card-main .participants-list {
+  list-style-position: inside;
+  padding: 0;
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+}
+
+.card-main .participants-list li {
+  margin-bottom: 0.25rem;
+}
+
+/* Standard cards (Email, Schedule, etc.) */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.card-content {
+  font-size: 1rem;
+  color: var(--color-secondary);
+  word-wrap: break-word; /* Ensure long text wraps */
+}
+
+/* --- Action Buttons --- */
+.action-buttons {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding-bottom: 2rem;
+}
+
+.btn {
+  padding: 0.75rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin: 0 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-approve {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  border: 1px solid #fbc02d;
+}
+
+.btn-approve:hover {
+  background-color: #fbc02d; /* Darker yellow */
+}
+
+.btn-decline {
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+}
+
+.btn-decline:hover {
+  opacity: 0.9;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+  .main-container {
+    padding: 2rem 3rem;
+  }
+  .details-grid {
+    /* Stack columns 1 and 2, keep col 3 */
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-main {
+    grid-row: span 1; /* Reset row span */
+    grid-column: span 2; /* Make main card full width */
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .nav-icons {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+  .main-container {
+    padding: 1.5rem;
+  }
+  .details-grid {
+    /* Stack all cards */
+    grid-template-columns: 1fr;
+  }
+  .card-main {
+    grid-column: span 1; /* Reset column span */
+  }
+}

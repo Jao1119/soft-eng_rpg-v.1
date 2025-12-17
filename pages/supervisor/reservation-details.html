@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Details - Lab Hive</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="../../public/assets/css/styles.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../public/assets/css/reservation-details-supervisor.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="main-container">
+
+        <h1 class="page-title">Reservations</h1>
+
+        <div class="details-grid">
+            
+            <div class="details-card card-main">
+                <div class="lab-name">Open Lab/BYOD</div>
+                <div class="reservation-id">2250012</div>
+                <div class="participants-title">Other Participants</div>
+                <ul class="participants-list">
+                    <li>2250002</li>
+                    <li>2240003</li>
+                    <li>2251021</li>
+                </ul>
+            </div>
+
+            <div class="details-card">
+                <div class="card-title">Email</div>
+                <div class="card-content">abc2250012@slu.edu.ph</div>
+            </div>
+
+            <div class="details-card">
+                <div class="card-title">Schedule</div>
+                <div class="card-content">30 October 2025, 10:30-11:30</div>
+            </div>
+
+            <div class="details-card">
+                <div class="card-title">Purpose</div>
+                <div class="card-content">Purpose: group meeting with own laptops brought.</div>
+            </div>
+
+            <div class="details-card">
+                <div class="card-title">Monitoring</div>
+                <div class="card-content">Mr. John Doe</div>
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-approve" id="approve-btn">Approve</button>
+            <button class="btn btn-decline" id="decline-btn">Decline</button>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="../../public/assets/js/reservation-details-supervisor.js"></script>
+    <script src="../../public/assets/js/supervisor-navbar-footer.js"></script>
+</body>
+</html>

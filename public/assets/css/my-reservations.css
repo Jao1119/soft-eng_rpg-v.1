@@ -1,0 +1,298 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+}
+/* Header */
+.header {
+  background-color: white;
+  padding: 15px 40px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #003366;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo h1 {
+  color: #003366;
+  font-size: 24px;
+  font-weight: 700;
+}
+.logo span {
+  color: #666;
+  font-size: 14px;
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.nav-links a {
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+.user-icon {
+  width: 35px;
+  height: 35px;
+  background-color: #003366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+/* Main Container */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+/* Page Title */
+.page-title {
+  text-align: center;
+  color: #003366;
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+/* Tab Navigation */
+.tab-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 30px;
+}
+.tab-btn {
+  padding: 12px 30px;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+.tab-btn:hover {
+  color: #003366;
+}
+.tab-btn.active {
+  color: #003366;
+  font-weight: 600;
+}
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #003366;
+}
+/* Tab Content */
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+/* Reservation Card */
+.reservation-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+.lab-name {
+  color: #003366;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+.status-approved {
+  background-color: #d4edda;
+  color: #155724;
+}
+.status-denied {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+.card-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.info-item {
+  display: flex;
+  gap: 8px;
+}
+.info-label {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+.info-value {
+  color: #333;
+  font-size: 14px;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #f0f0f0;
+}
+.submitted-date {
+  color: #999;
+  font-size: 13px;
+}
+.details-btn {
+  background-color: #003366;
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.details-btn:hover {
+  background-color: #00254d;
+}
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+}
+.modal.active {
+  display: flex;
+}
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.modal-title {
+  color: #003366;
+  font-size: 22px;
+  font-weight: 600;
+}
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-body {
+  margin-bottom: 20px;
+}
+.modal-info {
+  margin-bottom: 15px;
+}
+.modal-label {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 5px;
+}
+.modal-value {
+  color: #333;
+  font-size: 15px;
+}
+.modal-section {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+  margin-top: 15px;
+}
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+.empty-state i {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+.empty-state p {
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+  .nav-links {
+    gap: 15px;
+  }
+  .container {
+    padding: 15px;
+  }
+  .page-title {
+    font-size: 26px;
+  }
+  .tab-btn {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+  .card-info {
+    grid-template-columns: 1fr;
+  }
+  .card-footer {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .details-btn {
+    width: 100%;
+  }
+}

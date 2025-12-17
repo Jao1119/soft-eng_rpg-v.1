@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs - Lab Hive</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="../../public/assets/css/styles.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../public/assets/css/logs-custodian.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="main-container">
+
+        <nav class="logs-nav" id="logs-nav">
+            <a href="#" class="active" data-tab="laboratories">Laboratories</a>
+            <a href="#" data-tab="users">Users</a>
+            <a href="#" data-tab="feedbacks">Feedbacks</a>
+            <a href="#" data-tab="feedbacks">Logs</a>
+        </nav>
+
+        <section class="logs-content-section" id="laboratories-content">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="lab-list">
+                        <li><a href="#" class="active" data-lab="all">All Laboratories</a></li>
+                        <li><a href="#" data-lab="open-lab">Open Lab/BYOD</a></li>
+                        <li><a href="#" data-lab="fusion-lab">Fusion Lab</a></li>
+                        <li><a href="#" data-lab="photo-lab">Photo Lab</a></li>
+                        <li><a href="#" data-lab="sound-lab">Sound Lab</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="chart-container" id="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title" id="chart-title">All Approved Reservations by Laboratory</h2>
+                    <div class="chart-filters">
+                        <select id="time-filter">
+                            <option value="all">All Reservations</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                        <select id="month-select" style="display: none;">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <select id="year-select" style="display: none;">
+                            <option value="2024">2024</option>
+                            <option value="2025" selected>2025</option>
+                            <option value="2026">2026</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <p class="chart-subtitle" id="chart-subtitle">For all reservations</p>
+                
+                <div class="chart-area">
+                    <div class="chart-wrapper">
+                        <canvas id="lab-chart"></canvas>
+                    </div>
+                    <div class="chart-legend" id="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-open);"></span>
+                            Open Lab/BYOD
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-fusion);"></span>
+                            Fusion Lab
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-photo);"></span>
+                            Photo Lab
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-sound);"></span>
+                            Sound Lab
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-total" id="chart-total">
+                    Total: 0
+                </div>
+            </section>
+        </section>
+
+        <section class="logs-content-section hidden" id="users-content">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="users-sidebar-list">
+                        <li><a href="#" class="active" data-filter="all">All Users</a></li>
+                        <li><a href="#" data-filter="student">Student</a></li>
+                        <li><a href="#" data-filter="faculty">Faculty</a></li>
+                        <li><a href="#" data-filter="admin">Admin</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="user-grid-container">
+                <div class="user-grid" id="user-grid">
+                </div>
+            </section>
+        </section>
+
+        <section class="logs-content-section hidden" id="feedbacks-content">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="feedbacks-lab-list">
+                        <li><a href="#" class="active" data-lab="all">All Labs</a></li>
+                        <li><a href="#" data-lab="open-lab">Open/BYOD</a></li>
+                        <li><a href="#" data-lab="fusion-lab">Fusion Lab</a></li>
+                        <li><a href="#" data-lab="photo-lab">Photo Lab</a></li>
+                        <li><a href="#" data-lab="sound-lab">Sound Lab</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="feedbacks-time-list">
+                        <li><a href="#" class="active" data-time="overall">Overall</a></li>
+                        <li><a href="#" data-time="yearly">Yearly</a></li>
+                        <li><a href="#" data-time="monthly">Monthly</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="feedbacks-main-content">
+                <div id="yearly-filter-group" class="filter-group hidden">
+                    <label>Academic Year:</label>
+                    <select id="feedbacks-academic-year-select">
+                    </select>
+                </div>
+                
+                <div id="monthly-filter-group" class="filter-group hidden">
+                    <label>Month:</label>
+                    <select id="feedbacks-month-select">
+                        <option value="january">January</option>
+                        <option value="february">February</option>
+                        <option value="march">March</option>
+                        <option value="april">April</option>
+                        <option value="may">May</option>
+                        <option value="june">June</option>
+                        <option value="july">July</option>
+                        <option value="august">August</option>
+                        <option value="september">September</option>
+                        <option value="october">October</option>
+                        <option value="november">November</option>
+                        <option value="december" selected>December</option>
+                    </select>
+                    
+                    <label>Year:</label>
+                    <select id="feedbacks-year-select">
+                        <option value="all">All Years</option>
+                    </select>
+                </div>
+                
+                <div class="bar-chart-container">
+                    <canvas id="feedbacks-chart"></canvas>
+                </div>
+
+                <div class="feedbacks-summary">
+                    <div class="summary-score" id="feedback-percent">0%</div>
+                    <div class="summary-text">
+                        <span id="feedback-average">0 Star Rating</span>
+                        <a href="#" class="summary-link">View all comments</a>
+                    </div>
+                </div>
+
+                <div class="comments-grid" id="comments-grid">
+                </div>
+            </section>
+        </section>
+    </main>
+    <div id="footer-container"></div>
+
+    <script src="../../public/assets/js/logs-custodian.js"></script>
+    <script src="../../public/assets/js/custodian-navbar-footer.js"></script>
+</body>
+</html>

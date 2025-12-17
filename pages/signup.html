@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab Hive</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link href="../public/assets/css/login.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div
+      class="container vh-100 d-flex justify-content-center align-items-center"
+    >
+      <div class="row w-75 shadow-lg rounded overflow-hidden">
+        <div class="col-6 left-side position-relative">
+          <img
+            src="../public/assets/img/logo_black.png"
+            alt="Lab Hive Logo"
+            class="logo-top desktop-only"
+          />
+          <div
+            class="d-flex flex-column justify-content-center align-items-center text-center h-100"
+          >
+            <h2 class="text-dark mb-2">Join Us!</h2>
+            <p class="text-dark fs-5 desc">
+              Streamline your laboratory reservations with our modern booking
+              system
+            </p>
+          </div>
+        </div>
+
+        <div class="col-6 right-side d-flex justify-content-center align-items-start text-white">
+          <div id="message" style="display:none; margin-top:1rem;"></div>
+           <img src="../public/assets/img/logo_white.png" alt="Lab Hive Logo" class="logo-top mobile-only">
+             <div>
+                   <form id="signupForm" action="../app/api/signup.php" method="post">
+                         
+                         <div class="row">
+                          <div class=" col-6 form">
+                            <label for="idnumber" class="form-label">SLU ID</label>
+                            <input type="text" name="idnumber" class="form-control" id="idnumber" title="Enter valid SLU ID" required>
+                          </div>
+                          
+                           <div class="col-6 form">
+                             <label for="role" class="form-label">Role</label>
+                             <select name="role" id="role" class="form-select" required>
+                               <option value="student" selected>Student</option>
+                               <option value="faculty">Faculty</option>
+                             </select>
+                           </div>
+                         </div>
+
+                         <div class="row">
+                          <div class="col-6 ">
+                            <label for="fname" class="form-label">First Name</label>
+                            <input type="text" name="fname" class="form-control  text-uppercase" id="fname"  placeholder="John">
+                          </div>
+
+                          <div class="col-6 ">
+                            <label for="lname" class="form-label">Last Name</label>
+                            <input type="text" name="lname" class="form-control text-uppercase" id="lname"  placeholder="Doe">
+                          </div>
+                        
+                         </div>
+
+                         <div class="row">
+
+                          <div class="mb-3">
+                            <label for="email" class="form-label">Email address</label>
+                            <input type="email" name="email" class="form-control" id="sluemailadd" placeholder="name@example.com">
+                          </div>
+
+                         </div>
+
+                         <div class="row">
+                          <div class="mb-3" id="programDiv">
+                            <label for="program" class="form-label">Program</label>
+                            <select class="form-select form-select-sm" name ="program" aria-label="Select your Program" required>
+                             <option selected>Select your Program</option>
+                             <option>Bachelor of Science in Computer Science</option>
+                             <option>Bachelor of Science in Information Technology</option>
+                             <option>Bachelor of Multimedia Arts</option>
+
+                           </select>
+                          </div>
+
+                         </div>
+                         
+  
+                         <div class="row">
+                           <div class="col-12 " id="yearLevelDiv">
+                             <label for="year_level" class="form-label">Year Level</label>
+                             <input type="number" name="year_level" class="form-control" id="year_level" min="1" max="4" placeholder="Enter your year level">
+                           </div>
+
+  
+                         <div class=" text-start">
+                           <label for="password" class="form-label">Password</label>
+                           <input type="password" name="password" class="form-control" id="password" required>
+                         </div>
+  
+                         <div class=" text-start">
+                           <label for="password_confirm" class="form-label">Verify Password</label>
+                           <input type="password" name="password_confirm" class="form-control" id="password_confirm" required>
+                         </div>
+  
+                         <div class="text-center">
+                           <a href="login.html" class="text-white text-decoration-none">
+                             <p class="fs-10 login-text mb-0">Already have an account?</p>
+                           </a>
+                         </div>
+  
+                         <button type="submit" class="btn btn-light w-100 login-button" style="padding: 0.25rem 0; font-size: 0.9rem; line-height: 1.5;">Sign Up</button>
+                   </form>
+  
+             </div>
+           </div>
+
+      </div>
+
+      
+   </div>
+
+
+
+    </div>
+
+    <script>
+      const roleSelect = document.getElementById("role");
+      const programDiv = document.getElementById("programDiv");
+      const yearLevelDiv = document.getElementById("yearLevelDiv");
+
+      function toggleFields() {
+        if (roleSelect.value === "faculty") {
+          programDiv.style.display = "none";
+          yearLevelDiv.style.display = "none";
+          document.getElementById("program").value = "";
+          document.getElementById("year_level").value = "";
+        } else {
+          programDiv.style.display = "block";
+          yearLevelDiv.style.display = "block";
+        }
+      }
+
+      roleSelect.addEventListener("change", toggleFields);
+
+      toggleFields();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/public/assets/js/signup-form.js"></script>
+    <!-- <script>
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+          event.preventDefault();
+          const form = event.target;
+          const formData = new FormData(form);
+
+          fetch(form.action, {
+            method: 'POST',
+            body: formData
+          })
+          .then(response => response.text())
+          .then(data => {
+            const messageDiv = document.getElementById('message');
+            messageDiv.style.display = 'block';
+            messageDiv.innerHTML = data;
+
+            if (data.toLowerCase().includes('success')) {
+              messageDiv.style.color = 'white';
+              form.reset();
+            } else {
+              messageDiv.style.color = 'red';
+            }
+          })
+          .catch(error => {
+            const messageDiv = document.getElementById('message');
+            messageDiv.style.display = 'block';
+            messageDiv.style.color = 'red';
+            messageDiv.innerHTML = 'Error submitting form.';
+          });
+        });
+    </script> -->
+  </body>
+</html>

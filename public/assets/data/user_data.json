@@ -1,0 +1,11 @@
+{
+  "name": "Jane Louis",
+  "email": "22xxxxx@slu.edu.ph",
+  "course": "Computer Science",
+  "yearLevel": "3rd Year",
+  "gender": "Female",
+  "birthDate": "May 10, 2004",
+  "registrationDate": "August 20, 2025",
+  "profilePic": "../../public/assets/img/profile-sample.jpg"
+}
+

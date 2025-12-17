@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs - Lab Hive</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="../../public/assets/css/styles.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../public/assets/css/logs-supervisor.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="main-container">
+
+        <nav class="logs-nav" id="logs-nav">
+            <a href="#" class="active" data-tab="laboratories">Laboratories</a>
+            <a href="#" data-tab="users">Users</a>
+            <a href="#" data-tab="summary">Summary</a>
+            <a href="#" data-tab="feedbacks">Feedbacks</a>
+        </nav>
+
+        <section class="logs-content-section" id="laboratories-content">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="lab-list">
+                        <li><a href="#" class="active" data-lab="all">All Laboratories</a></li>
+                        <li><a href="#" data-lab="open-lab">Open Lab/BYOD</a></li>
+                        <li><a href="#" data-lab="fusion-lab">Fusion Lab</a></li>
+                        <li><a href="#" data-lab="photo-lab">Photo Lab</a></li>
+                        <li><a href="#" data-lab="sound-lab">Sound Lab</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="chart-container" id="chart-container">
+                <h2 class="chart-title" id="chart-title">All Users on Laboratories</h2>
+                <p class="chart-subtitle" id="chart-subtitle">For the month of September 2025</p>
+                
+                <div class="chart-area">
+                    <div class="chart-wrapper">
+                        <canvas id="lab-chart"></canvas>
+                    </div>
+                    <div class="chart-legend" id="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-open);"></span>
+                            Open Lab/BYOD
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-fusion);"></span>
+                            Fusion Lab
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-photo);"></span>
+                            Photo Lab
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: var(--color-lab-sound);"></span>
+                            Sound Lab
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-total" id="chart-total">
+                    Total: 343
+                </div>
+            </section>
+        </section>
+
+
+        <section class="logs-content-section hidden" id="users-content">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="users-sidebar-list">
+                        <li><a href="#" class="active" data-filter="all">All Users</a></li>
+                        <li><a href="#" data-filter="student">Student</a></li>
+                        <li><a href="#" data-filter="faculty">Faculty</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="user-grid-container">
+                <div class="user-grid" id="user-grid">
+                    </div>
+            </section>
+        </section>
+
+        <section class="logs-content-section hidden" id="feedbacks-content">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="feedbacks-lab-list">
+                        <li><a href="#" class="active" data-lab="all">All Laboratories</a></li>
+                        <li><a href="#" data-lab="open-lab">Open Lab/BYOD</a></li>
+                        <li><a href="#" data-lab="fusion-lab">Fusion Lab</a></li>
+                        <li><a href="#" data-lab="photo-lab">Photo Lab</a></li>
+                        <li><a href="#" data-lab="sound-lab">Sound Lab</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-card">
+                    <ul class="lab-list" id="feedbacks-time-list">
+                        <li><a href="#" data-time="overall">Overall</a></li>
+                        <li><a href="#" data-time="yearly">Yearly</a></li>
+                        <li><a href="#" class="active" data-time="monthly">Monthly</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="feedbacks-main-content">
+                <div class="feedbacks-header">
+                    <select id="feedbacks-month-select">
+                        <option value="september">September</option>
+                        <option value="october">October</option>
+                        <option value="november">November</option>
+                    </select>
+                </div>
+                
+                <div class="bar-chart-container">
+                    <canvas id="feedbacks-chart"></canvas>
+                </div>
+
+                <div class="feedbacks-summary">
+                    <div class="summary-score" id="feedback-percent">80.6%</div>
+                    <div class="summary-text">
+                        <span id="feedback-average">4.03 Star Rating</span>
+                        <a href="#" class="summary-link">View all comments</a>
+                    </div>
+                </div>
+
+                <div class="comments-grid" id="comments-grid">
+                    </div>
+            </section>
+        </section>
+
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../../public/assets/js/logs-supervisor.js"></script>
+    <script src="../../public/assets/js/supervisor-navbar-footer.js"></script>
+</body>
+</html>

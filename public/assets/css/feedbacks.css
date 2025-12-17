@@ -1,0 +1,119 @@
+      :root {
+        --slu-blue: #0d2c56;
+        --slu-gold: #ffc107;
+        --nav-gray: #6c757d;
+      }
+
+      body {
+        background-color: #fff;
+        font-family: "Poppins", sans-serif;
+        color: #333;
+      }
+
+
+      .page-header h1 {
+        color: var(--slu-blue);
+
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Shared Nav Tabs Style */
+      .custom-nav {
+        border-bottom: 1px solid #dee2e6;
+        margin-bottom: 3rem;
+      }
+      .custom-nav .nav-link {
+        color: var(--nav-gray);
+        font-weight: 500;
+        border: none;
+        background: transparent;
+        padding: 1rem 1.5rem;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .custom-nav .nav-link:hover {
+        color: var(--slu-blue);
+      }
+      .custom-nav .nav-link.active {
+        color: var(--slu-blue);
+        font-weight: 700;
+      }
+      .custom-nav .nav-link.active::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: var(--slu-blue);
+      }
+
+      /* --- PAGE SPECIFIC STYLES --- */
+      
+      /* Rating Left Side */
+      .big-rating-number {
+        font-size: 6rem;
+        font-weight: bold;
+        color: var(--slu-blue);
+        line-height: 1;
+      }
+      .big-star {
+        font-size: 4rem;
+        color: var(--slu-gold);
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      }
+      .rating-label {
+        color: var(--slu-blue);
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      /* Progress Bars */
+      .progress {
+        height: 10px;
+        border-radius: 5px;
+        background-color: #e9ecef;
+      }
+      .progress-bar {
+        background-color: var(--slu-blue);
+        border-radius: 5px;
+      }
+      .star-row-label {
+        font-weight: 600;
+        color: var(--slu-blue);
+        width: 25px;
+      }
+
+      /* Review Cards */
+      .review-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        transition: transform 0.2s;
+      }
+      .review-card:hover {
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+      }
+      .reviewer-name {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: #000;
+        text-transform: uppercase;
+      }
+      .review-date {
+        font-size: 0.9rem;
+        color: #6c757d;
+      }
+      .reviewer-role {
+        font-size: 0.9rem;
+        color: #888;
+        margin-bottom: 0.5rem;
+      }
+      .review-stars {
+        color: var(--slu-gold);
+        margin-bottom: 10px;
+      }
